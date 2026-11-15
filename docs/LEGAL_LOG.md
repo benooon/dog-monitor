@@ -32,3 +32,23 @@ Still open: in-app delete-account and notices (iOS), publishing the texts (owner
 Also done: "Delete account" in the app (Household settings and the create-household screen), with confirmation, both languages, and `DogMonitorAPI.deleteAccount()` with tests. The High risk "no in-app account deletion" is closed once CI confirms the Swift builds (no Swift toolchain in this environment).
 
 Also done: camera-setup notice about guests and sound (both languages); `GET /me/export` (JSON of the account, household, dogs, devices, events, summaries; no clips, secrets or keys), tested. Open and now only waiting on you or on the pages going live: publishing the texts, regions and DPAs, Apple token revocation, sign-in footer links, export button in the app.
+
+## 2026-11-15 (weekly review 2)
+
+**What changed in the app this week (from `git log`):** end-to-end encrypted live view with a household key and key rotation, daily highlight reel (stored video), weekly insights and the vet PDF, Lifetime Premium, plan-based clip retention (free 1 day, Premium 30 days, only when `ENFORCE_PLAN_LIMITS` is on), invite preview (inviter's first name), pre-launch waitlist with a landing page (`/join`), security-audit fixes (rate limits, race fixes, household storage prefix deletion). CI on `main` is green (core, iOS, backend), which also confirms the Swift for in-app account deletion and data export built.
+
+**Fixed**
+1. `PRIVACY.md` and both privacy policies now cover the highlight reel, the waitlist, the invite preview and the plan-based retention (policy keeps 7 days until paid plans start, with a bracket to update).
+2. Waitlist addresses are deleted after 18 months (`purgeOldWaitlist`, tested); unsubscribe already deletes the row at once.
+3. Landing page note now says we keep only the email and that the message has a leave link (English and Hebrew).
+4. Account deletion and data export are confirmed built on `main` (CI green): High risk "no in-app account deletion" closed.
+
+**Open risks**
+- **High:** Policy and terms are still unpublished and the operator is unnamed (HUMAN_TODO). Needed before App Store submission and before any real user.
+- **Medium:** Waitlist email: Israeli Spam Law consent and sender identity, and a sending service with a DPA, are needed before the first email (HUMAN_TODO).
+- **Medium:** Recording of third parties and sound: notice exists on the camera setup screen, but a lawyer should review consent for sound recording.
+- **Medium:** Data regions and DPAs (Railway, bucket, LiveKit) not decided or signed.
+- **Medium:** Sign in with Apple token not revoked on account deletion (blocked on the owner's key).
+- **Low:** Landing page and sign-in screen have no privacy-policy link until `/privacy` is published.
+
+**Checked, fine:** E2EE claim appears only where true (live view, not clips); marketing waits for the real-phone check; no analytics or ad SDKs; clips and reels expire; export and deletion work; rate limits on public endpoints.

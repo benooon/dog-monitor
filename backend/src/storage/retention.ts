@@ -1,7 +1,7 @@
 import type { FastifyBaseLogger } from "fastify";
 import { and, eq, inArray, isNotNull, isNull, lt, or, sql, type SQL } from "drizzle-orm";
 import type { Database } from "../db/client.js";
-import { dailySummaries, events, households, mediaTombstones } from "../db/schema.js";
+import { waitlist, dailySummaries, events, households, mediaTombstones } from "../db/schema.js";
 import { PLAN_FEATURES } from "../billing/plans.js";
 import type { MediaStorage } from "./storage.js";
 
@@ -151,10 +151,21 @@ export async function purgeExpiredRecords(db: Database, days: number, now: Date 
   return oldEvents.length + oldSummaries.length;
 }
 
+/** Waitlist addresses are kept this long (18 months), then deleted unless the person already unsubscribed sooner. */
+export const WAITLIST_RETENTION_DAYS = 548;
+
+/** Deletes waitlist rows older than `days`. Returns how many were deleted. */
+export async function purgeOldWaitlist(db: Database, days: number = WAITLIST_RETENTION_DAYS, now: Date = new Date()): Promise<number> {
+  const cutoff = new Date(now.getTime() - days * 24 * 60 * 60 * 1000);
+  const rows = await db.delete(waitlist).where(lt(waitlist.createdAt, cutoff)).returning({ id: waitlist.id });
+  return rows.length;
+}
+
 /** Runs `purgeExpiredRecords` now and then daily. Returns a function that stops it. */
 export function scheduleRecordRetention(db: Database, days: number, log: FastifyBaseLogger): () => void {
   const run = () => {
-    purgeExpiredRecords(db, days)
+    Promise.all([purgeExpiredRecords(db, days), purgeOldWaitlist(db)])
+      .then(([records, listed]) => records + listed)
       .then((deleted) => {
         if (deleted > 0) log.info({ deleted }, "deleted expired events and daily summaries");
       })

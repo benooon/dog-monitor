@@ -12,6 +12,8 @@ Dog Monitor turns a spare iPhone into a camera for your dog. This page says what
 - **Your household.** Its name, members, dogs (name, photo, a few answers about your dog) and the phones you add (name, model, app version, notification token, battery level, time zone).
 - **What the camera notices.** Events such as barking or "at the door", the dog's state, a short clip and a snapshot, and a daily summary. The analysis runs on the camera phone. Clips include sound when you allow the microphone.
 - **Live view.** When someone in your household watches live, video and sound pass through our live-video provider. They are end-to-end encrypted with a key that only your household's phones hold, so the provider and we can't see or hear them. We do not save the live stream.
+- **Daily highlight reel (Premium).** A short video of your dog's best moments of the day, made on the camera phone from that day's clips and stored like clips.
+- **Waiting list.** If you leave your email on our website to hear when Dog Monitor launches, we keep that email, your language and where you found us. We use it to write to you once, when the app is ready. The message has a link that removes you from the list and deletes the email. You can also write to [privacy email].
 - **Purchases.** Your plan and when it renews. Apple handles payment; we never see your card.
 - **Technical logs.** Our server records the address of each request, its time and any errors.
 
@@ -32,7 +34,7 @@ These companies process data for us under their terms. [Server regions: to be fi
 
 ## How long we keep it
 
-- Clips and snapshots: 7 days. If the household owner chooses "help improve detection", clips you mark right or wrong are kept up to 90 days.
+- Clips, snapshots and highlight reels: 7 days. [When paid plans start: 1 day on the free plan, 30 days on Premium. Update this line then.] If the household owner chooses "help improve detection", clips you mark right or wrong are kept up to 90 days.
 - Timeline events and daily summaries: 12 months.
 - Everything else: until you delete your account.
 - Server logs: [period set by our hosting provider].

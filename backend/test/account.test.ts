@@ -2,11 +2,11 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import type { FastifyInstance } from "fastify";
 import { eq } from "drizzle-orm";
 import type { DbHandle } from "../src/db/client.js";
-import { dailySummaries, devices, events, households, mediaTombstones, users } from "../src/db/schema.js";
+import { waitlist, dailySummaries, devices, events, households, mediaTombstones, users } from "../src/db/schema.js";
 import { TEST_NONCE } from "./helpers/apple.js";
 import { buildTestApp } from "./helpers/app.js";
 import { hasDatabase, openTestDb, truncateAll } from "./helpers/db.js";
-import { TOMBSTONE_KEEP_MS, purgeExpiredRecords, purgeMediaTombstones } from "../src/storage/retention.js";
+import { TOMBSTONE_KEEP_MS, purgeExpiredRecords, purgeOldWaitlist, purgeMediaTombstones } from "../src/storage/retention.js";
 import { FakeStorage } from "./helpers/storage.js";
 
 describe.skipIf(!hasDatabase)("DELETE /me", () => {
@@ -183,6 +183,16 @@ describe.skipIf(!hasDatabase)("DELETE /me", () => {
       expect(storage.deletedPrefixes).toEqual([prefix, prefix]);
       expect(await h.db.select().from(mediaTombstones)).toHaveLength(0);
     });
+  });
+
+  it("deletes waitlist addresses after 18 months", async () => {
+    const now = new Date("2026-11-15T12:00:00Z");
+    await h.db.insert(waitlist).values([
+      { email: "old@example.com", locale: "en", unsubscribeToken: "t1", createdAt: new Date("2025-01-01T00:00:00Z") },
+      { email: "new@example.com", locale: "he", unsubscribeToken: "t2", createdAt: new Date("2026-11-01T00:00:00Z") },
+    ]);
+    expect(await purgeOldWaitlist(h.db, undefined, now)).toBe(1);
+    expect((await h.db.select().from(waitlist)).map((r) => r.email)).toEqual(["new@example.com"]);
   });
 
   describe("record retention", () => {
