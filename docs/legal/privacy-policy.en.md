@@ -51,6 +51,10 @@ These companies process data for us under their terms. [Server regions: to be fi
 
 If you point a camera where guests, a dog walker or a cleaner may be, tell them. The camera screen shows when someone is watching or talking. Some countries require consent before recording sound of other people.
 
+## If you live in California
+
+We do not sell your personal information or share it for cross-context advertising, and we have not done so in the past 12 months. The categories we collect are in "What we collect" above: identifiers, content you create (clips, snapshots, photos), purchase information and technical data. You can ask us to tell you what we hold, to delete it or to correct it, without being treated differently for asking: use the account deletion and data download in the app, or write to [privacy email].
+
 ## Children
 
 Dog Monitor is for adults. We do not knowingly collect data from children under 13.

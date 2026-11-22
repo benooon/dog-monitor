@@ -52,3 +52,19 @@ Also done: camera-setup notice about guests and sound (both languages); `GET /me
 - **Low:** Landing page and sign-in screen have no privacy-policy link until `/privacy` is published.
 
 **Checked, fine:** E2EE claim appears only where true (live view, not clips); marketing waits for the real-phone check; no analytics or ad SDKs; clips and reels expire; export and deletion work; rate limits on public endpoints.
+
+## 2026-11-22 (weekly review 3)
+
+**What changed in the app this week:** nothing. `main` has no new commits since 2026-11-13 (CI green on b0c5a94); the agent loop, daily reel and the old lawyer loop were switched off on 2026-11-13, and the backlog is waiting on the owner. The legal branch still has last week's commits unmerged (waitlist purge, landing note, policy updates).
+
+**Fixed**
+1. Privacy policy (English and Hebrew) now has a California section: no sale or sharing, categories, rights to know, delete and correct (CCPA/CPRA notice).
+2. App Store label draft lists the daily highlight reel under Photos or Videos.
+
+**Open risks** (unchanged, all waiting on the owner or a lawyer)
+- **High:** Policy and terms unpublished; operator unnamed.
+- **Medium:** Waitlist email needs Spam Law consent wording, a sender identity and a sending service with a DPA before the first email.
+- **Medium:** A removed member or revoked camera may stay in the live room (not evicted from LiveKit). Owner check is in HUMAN_TODO.
+- **Medium:** Lawyer review of recording other people's sound.
+- **Medium:** Data regions and DPAs (Railway, bucket, LiveKit); Sign in with Apple token not revoked on deletion (needs the owner's key).
+- **Low:** No policy link on the landing page and sign-in until `/privacy` is published; `request.ip` and X-Forwarded-For check on Railway.

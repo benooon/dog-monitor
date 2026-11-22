@@ -7,7 +7,7 @@ For App Store Connect → App Privacy. Based on `docs/PRIVACY.md` (2026-11-11). 
 | Contact Info → Name | Name shared by Sign in with Apple (optional) | Yes | Yes | App functionality |
 | Identifiers → User ID | Apple user id, device id | Yes | Yes | App functionality |
 | Identifiers → Device ID | Push token (APNs) | Yes | Yes | App functionality |
-| User Content → Photos or Videos | Event snapshots, clips, dog photo | Yes | Yes | App functionality (and Product Personalization: no) |
+| User Content → Photos or Videos | Event snapshots, clips, daily highlight reel, dog photo | Yes | Yes | App functionality (and Product Personalization: no) |
 | User Content → Audio Data | Sound in clips, live talk-back (live is not stored) | Yes | Yes | App functionality |
 | User Content → Other User Content | Dog name, traits, alert preferences | Yes | Yes | App functionality |
 | Usage Data → Product Interaction | Right/wrong feedback on events (kept only if the owner opts in to training) | Yes | Yes | App functionality, Product Personalization |
