@@ -85,3 +85,4 @@
 - 2026-11-13 11:46 — (session 01H4JFSqgL, scheduled) CI green on 89d1b76. Still no free task (all unchecked items [blocked] or partial claims waiting on the owner); HUMAN_TODO unchanged since 2026-11-11. Shipped nothing. Next: owner unblocks HUMAN_TODO.
 2026-11-15 — Legal review #2 (weekly): policies and PRIVACY.md cover reel, waitlist, invite preview, plan retention; waitlist purge after 18 months; landing note. See LEGAL_LOG.md.
 2026-11-22 — Legal review #3 (weekly): quiet week, no app changes; added the California section to the privacy policy (en/he) and the reel to the label draft. Open items all wait on the owner. See LEGAL_LOG.md.
+2026-11-29 — Legal review #4 (weekly): no changes in the app or the backlog; nothing new fixed. Open items wait on the owner. See LEGAL_LOG.md.

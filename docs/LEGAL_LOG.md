@@ -68,3 +68,16 @@ Also done: camera-setup notice about guests and sound (both languages); `GET /me
 - **Medium:** Lawyer review of recording other people's sound.
 - **Medium:** Data regions and DPAs (Railway, bucket, LiveKit); Sign in with Apple token not revoked on deletion (needs the owner's key).
 - **Low:** No policy link on the landing page and sign-in until `/privacy` is published; `request.ip` and X-Forwarded-For check on Railway.
+
+## 2026-11-29 (weekly review 4)
+
+**What changed in the app this week:** nothing. `main` is still at b0c5a94 (2026-11-13, CI green); no commits, no new data handling, nothing changed in `HUMAN_TODO.md`. This branch still has 2 commits that are not in `main` (waitlist purge, landing note, privacy policy updates, California section).
+
+**Fixed:** nothing new.
+
+**Open risks** (unchanged from 2026-11-22)
+- **High:** Policy and terms unpublished; operator unnamed.
+- **Medium:** Waitlist email (Spam Law consent, sender identity, sending service with a DPA); removed members may stay in the live room; lawyer review of recording other people's sound; data regions and DPAs; Sign in with Apple token not revoked on deletion.
+- **Low:** No policy link on the landing page and sign-in until `/privacy` is published; X-Forwarded-For check on Railway.
+
+Nothing here can move until the owner fills the operator fields (`docs/legal/*`) and the `HUMAN_TODO.md` Legal items, and merges this branch.
