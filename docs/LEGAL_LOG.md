@@ -81,3 +81,13 @@ Also done: camera-setup notice about guests and sound (both languages); `GET /me
 - **Low:** No policy link on the landing page and sign-in until `/privacy` is published; X-Forwarded-For check on Railway.
 
 Nothing here can move until the owner fills the operator fields (`docs/legal/*`) and the `HUMAN_TODO.md` Legal items, and merges this branch.
+
+## 2026-12-06 (weekly review 5)
+
+**What changed in the app this week:** nothing. `main` is still at b0c5a94 (2026-11-13, CI green). This branch is 3 commits ahead of `main`.
+
+**Fixed:** nothing new.
+
+**Open risks:** unchanged since 2026-11-22. High: policy and terms unpublished, operator unnamed. Medium: waitlist email consent and sender DPA; removed members may stay in the live room; lawyer review of sound recording; data regions and DPAs; Sign in with Apple token not revoked on deletion. Low: no policy link on the landing page and sign-in; X-Forwarded-For check.
+
+These wait on the owner (`HUMAN_TODO.md` → Legal) and on merging this branch into `main`. Consider switching this review to monthly while nothing changes.
