@@ -88,3 +88,4 @@
 2026-11-29 — Legal review #4 (weekly): no changes in the app or the backlog; nothing new fixed. Open items wait on the owner. See LEGAL_LOG.md.
 2026-12-06 — Legal review #5 (weekly): no changes in the app or the backlog; nothing new fixed. See LEGAL_LOG.md.
 2026-12-13 — Legal review #6 (weekly): no changes in the app or the backlog; nothing new fixed. See LEGAL_LOG.md.
+2026-12-20 — Legal review #7 (weekly): no changes; nothing new fixed. See LEGAL_LOG.md.

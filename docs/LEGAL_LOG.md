@@ -101,3 +101,7 @@ These wait on the owner (`HUMAN_TODO.md` → Legal) and on merging this branch i
 **Open risks:** unchanged since 2026-11-22 (7 open). High: policy and terms unpublished, operator unnamed. Medium: waitlist email consent and sender DPA; removed members may stay in the live room; lawyer review of sound recording; data regions and DPAs; Sign in with Apple token not revoked on deletion. Low: no policy link on the landing page and sign-in; X-Forwarded-For check.
 
 Waiting on the owner (`HUMAN_TODO.md` → Legal) and on merging this branch into `main`.
+
+## 2026-12-20 (weekly review 7)
+
+No change since 2026-12-13: `main` is still at b0c5a94 (CI green), nothing new in the app, backlog or `HUMAN_TODO.md`. Fixed: nothing. Open: the same 7 risks (see 2026-11-22). This branch is 5 commits ahead of `main`, unmerged.
